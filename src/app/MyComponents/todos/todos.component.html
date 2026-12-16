@@ -1,0 +1,11 @@
+<app-add-todos (todoAdd)="addTodo($event)"></app-add-todos>
+<h2>Your Todo</h2>
+<div *ngIf="this.todos.length === 0; else elseBlock" >
+  No Todos
+</div>
+<ng-template #elseBlock>
+  <div *ngFor="let t of todos">
+    <app-todo-item [todo]="t" (todoDelete)="deleteTodo($event)" (todoUpdate)="updateTodo($event)">
+    </app-todo-item>
+  </div>
+</ng-template>
